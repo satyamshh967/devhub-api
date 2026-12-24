@@ -1,6 +1,6 @@
 DevHub API
 
-A production-oriented REST API for project management, built to explore real-world backend engineering concepts including authentication, authorization, validation, security, automated testing, API documentation, CI, and cloud deployment.
+A REST API for managing projects, built to learn backend engineering: JWT authentication, per-user project ownership, validation, automated testing, API documentation, CI, and cloud deployment.
 
 Current scope: DevHub is intentionally maintained as an intermediate backend portfolio project. The current version focuses on building a reliable REST API foundation. A larger collaborative SaaS expansion is documented separately as future work.
 
@@ -10,7 +10,7 @@ Live API: https://devhub-api-d5bg.onrender.com
 
 Swagger / OpenAPI Documentation: https://devhub-api-d5bg.onrender.com/api-docs
 
-GitHub: Add your repository URL here
+GitHub: https://github.com/satyamshh967/devhub-api
 
 📌 Project Overview
 
@@ -50,7 +50,7 @@ Cloud deployment
 
 Continuous Integration
 
-The goal is not simply to implement CRUD endpoints, but to understand the engineering practices surrounding a production-oriented backend.
+The goal is not simply to implement CRUD endpoints, but to understand the engineering practices around them.
 
 🛠️ Tech Stack
 
@@ -198,7 +198,7 @@ completed
 
 Projects are associated with authenticated users.
 
-A user cannot access another user's project, preventing basic horizontal privilege escalation.
+A user cannot access another user's project, preventing basic horizontal privilege escalation. There are no roles: every user has the same permissions over their own projects.
 
 5. Pagination
 
@@ -261,7 +261,7 @@ Incorrect field types
 
 Errors are handled through centralized Express middleware.
 
-The API returns consistent JSON error responses and handles common Mongoose errors such as:
+The API returns JSON error responses and handles common Mongoose errors such as:
 
 Invalid MongoDB ObjectIds
 
@@ -459,7 +459,7 @@ Use .env.example as the configuration template.
 
 1. Clone the repository
 
-git clone <your-github-repository-url>
+git clone https://github.com/satyamshh967/devhub-api.git
 cd devhub-api
 
 2. Install dependencies
@@ -494,11 +494,13 @@ http://localhost:3000/api-docs
 
 🧪 Running Tests
 
+The tests need a running MongoDB and the MONGODB_URI and JWT_SECRET variables. They create and delete their own users and projects, so use a separate test database.
+
 Run the complete test suite:
 
 npm test
 
-The tests are also executed through GitHub Actions on pushes to main and pull requests targeting main.
+GitHub Actions also runs them, against a temporary MongoDB, on pushes to main and pull requests targeting main.
 
 ☁️ Deployment
 
@@ -511,9 +513,6 @@ Production architecture:
 GitHub
    │
    ▼
-GitHub Actions
-   │
-   ▼
 Render
    │
    ▼
@@ -524,7 +523,7 @@ MongoDB Atlas
 
 Environment variables are configured directly in the deployment environment and are not committed to Git.
 
-🔄 CI/CD
+🔄 Continuous Integration
 
 GitHub Actions runs the automated test suite on:
 
@@ -752,9 +751,9 @@ Deployment
 
 ✅
 
-CI/CD
+CI (tests only)
 
-🚧
+✅
 
 The current version intentionally stops at the intermediate-project scope.
 
